@@ -6,7 +6,7 @@
  * Description: Плагин с Gutenberg блоками только для этого сайта
  * Author: Вадим Фоминов
  * Author URI: https://t.me/vadimfominov
- * Version: 0.3.3
+ * Version: 0.3.4
  */
 
 

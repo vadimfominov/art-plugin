@@ -1620,7 +1620,6 @@ window.addEventListener('load', function () {
 
 		console.log(filter);
 
-
 		if (filter === 'cources') {
 			html = randomPosts.map(post => {
 				const {
@@ -3747,7 +3746,7 @@ window.addEventListener('load', function () {
 	birthdateInputs.forEach(input => {
 
 		input.setAttribute('type', 'text');
-		input.setAttribute('placeholder', 'ДД.ММ.ГГГГ');
+		input.setAttribute('placeholder', 'дд.мм.гггг');
 
 		input.addEventListener('input', function (e) {
 			let value = e.target.value;
