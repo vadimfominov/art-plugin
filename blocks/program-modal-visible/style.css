@@ -57,7 +57,105 @@
 	margin-top: 20px;
 }
 
+.wp-block-fv-program-modal-visible .city-checkbox {
+	display: flex;
+	gap: 10px;
+	width: 100%;
+}
+
+.wp-block-fv-program-modal-visible .city-checkbox .checkbox {
+	position: relative;
+	display: inline-block;
+	cursor: pointer;
+	width: 50%;
+	margin-bottom: 10px;
+}
+
+.wp-block-fv-program-modal-visible .city-checkbox input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.wp-block-fv-program-modal-visible .city-checkbox .title {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 20px;
+	background-color: var(--hintGray);
+	border: 1px solid var(--green);
+	border-radius: 10px;
+	color: var(--darkGray);
+	font-size: 12px;
+	line-height: 18px;
+	font-family: "Montserrat";
+	font-weight: 400;
+	text-align: center;
+	transition: all 0.3s ease;
+	width: 100%;
+	box-sizing: border-box;
+	height: 58px;
+}
+
+.wp-block-fv-program-modal-visible .city-checkbox input[type="radio"]:checked + .title {
+	background-color: var(--green);
+	border-color: var(--green);
+	color: white;
+}
+
+.wp-block-fv-program-modal-visible .city-checkbox .title:hover {
+	background-color: #e0e0e0;
+	border-color: #ccc;
+}
+
+.wp-block-fv-program-modal-visible .city-checkbox input[type="radio"]:checked + .title:hover {
+	background-color: var(--green);
+	border-color: var(--green);
+}
+
+/* Вид связи */
+.wp-block-fv-program-modal-visible .group-btn {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+.wp-block-fv-program-modal-visible .group-btn .title {
+	font-family: "Montserrat";
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 14px;
+	color: var(--darkGray);
+}
+.wp-block-fv-program-modal-visible .group-btn .city-checkbox {
+	flex-wrap: wrap;
+}
+
+.wp-block-fv-program-modal-visible .group-btn .city-checkbox .checkbox {
+	margin-bottom: 0;
+	width: auto;
+}
+.wp-block-fv-program-modal-visible .modal-content .group-btn .city-checkbox .checkbox .title {
+	height: auto;
+	width: auto;
+}
+.wp-block-fv-program-modal-visible .telegram-field {
+   display: none;
+}
+.wp-block-fv-program-modal-visible .telegram-field.active {
+   display: block;
+}
+/* Вид связи */
+
 @media (min-width: 767px) {
+	/* Вид связи */
+	.wp-block-fv-program-modal-visible .group-btn {
+		width: 100%;
+	}
+	.wp-block-fv-program-modal-visible .group-btn .city-checkbox .checkbox {
+		width: calc(25% - 3 / 4 * 10px);
+	}
 	.wp-block-fv-program-modal-visible .wrapper > p {
 		display: block;
 		font-size: 14px;
@@ -179,6 +277,6 @@
 	.wp-block-fv-program-modal.modal-steps-form .modal-wrapper,
 	.wp-block-fv-program-modal.modal-steps-form .modal-content,
 	.wp-block-fv-program-modal.modal-steps-form .container-step {
-		height: 480px;
+		height: 555px;
 	}
 }

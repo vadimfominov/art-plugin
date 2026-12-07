@@ -431,11 +431,6 @@ input:-internal-autofill-selected {
 	width: 100%;
 }
 
-.wp-block-fv-program-modal-with-city .wp-block-fv-program-modal-with-city .city-checkbox {
-	display: flex;
-	align-items: center;
-}
-
 .wp-block-fv-program-modal-with-city .container-step .step.backend {
 	opacity: 0;
 	height: 0;
@@ -563,7 +558,49 @@ input:-internal-autofill-selected {
 	border-color: var(--green);
 }
 
+/* Вид связи */
+.wp-block-fv-program-modal-with-city .group-btn {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+.wp-block-fv-program-modal-with-city .group-btn .title {
+	font-family: "Montserrat";
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 14px;
+	color: var(--darkGray);
+}
+.wp-block-fv-program-modal-with-city .group-btn .city-checkbox {
+	flex-wrap: wrap;
+}
+
+.wp-block-fv-program-modal-with-city .group-btn .city-checkbox .checkbox {
+	margin-bottom: 0;
+	width: auto;
+}
+.wp-block-fv-program-modal-with-city .modal-content .group-btn .city-checkbox .checkbox .title {
+	height: auto;
+	width: auto;
+}
+.wp-block-fv-program-modal-with-city .telegram-field {
+   display: none;
+}
+.wp-block-fv-program-modal-with-city .telegram-field.active {
+   display: block;
+}
+/* Вид связи */
+
 @media (min-width: 767px) {
+	/* Вид связи */
+	.wp-block-fv-program-modal-with-city .group-btn {
+		width: 100%;
+	}
+	.wp-block-fv-program-modal-with-city .group-btn .city-checkbox .checkbox {
+		width: calc(25% - 3 / 4 * 10px);
+	}
+	/* Вид связи */
 	.wp-block-fv-program-modal-with-city .modal-content .title-modal {
 		margin: 0;
 	}
@@ -611,7 +648,7 @@ input:-internal-autofill-selected {
 		padding-bottom: 80px;
 	}
 	.wp-block-fv-program-modal-with-city.hidden-model .modal-content .back {
-		background-color: #F5F5F7;
+		background-color: #f5f5f7;
 	}
 }
 @media (min-width: 820px) {

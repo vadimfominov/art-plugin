@@ -1,5 +1,20 @@
 window.addEventListener('load', function () {
 
+	document.addEventListener('change', function (e) {
+		if (!e.target.matches('input[name="type_communication"]')) return;
+
+		const form = e.target.closest('form');
+		const field = form.querySelector('.telegram-field');
+		if (!field) return;
+
+		const input = field.querySelector('input');
+		const isTelegram = e.target.value === 'Telegram';
+
+		field.classList.toggle('active', isTelegram);
+		input.required = isTelegram;   // обязательное только когда видно
+		if (!isTelegram) input.value = ''; // очищаем, если выбрали другой способ
+	});
+
 	const load_more_list = document.querySelector('.load-more-list');
 
 	load_more_list?.addEventListener('click', function () {
@@ -3985,7 +4000,11 @@ window.addEventListener('load', function () {
 				})
 				.then(result => {
 					form.reset(); // Сбрасываем форму после успешной отправки
+					form.querySelector('.telegram-field')?.classList.remove('active');
+					form.querySelector('.telegram-field input').required = false;
 
+					console.log(result);
+					
 					const message = result.response.data.message;
 
 					// Если форма находится внутри модального окна

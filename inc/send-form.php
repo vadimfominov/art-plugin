@@ -28,6 +28,8 @@ function handle_form_submission($request)
 	// $params = $request->get_params();
 	$params = $request->get_json_params();
 
+	error_log(print_r($params, true));
+
 	// $action = 'dev';
 
 	// Проверка и санитизация данных
@@ -50,6 +52,21 @@ function handle_form_submission($request)
 	$titleProduct = sanitize_text_field($params['titleProduct'] ?? '');
 	$referer = sanitize_text_field($params['referer'] ?? '');
 	$dataStart = sanitize_text_field($params['dataStart'] ?? '');
+
+	$type_communication = sanitize_text_field($params['type_communication'] ?? '');
+	$telegramUsername = sanitize_text_field($params['telegramUsername'] ?? '');
+
+	$TVOITELEGRAM = '';
+
+	if ($type_communication === 'Telegram') {
+		if ($telegramUsername !== '') {
+			// убираем лишние символы и приводим к виду @username
+			$telegramUsername = '@' . ltrim($telegramUsername, '@');
+			$TVOITELEGRAM = $telegramUsername;
+		} else {
+			$TVOITELEGRAM = 'Username не указали';
+		}
+	}
 
 
 	ob_start();
@@ -74,6 +91,11 @@ function handle_form_submission($request)
 	echo '<tr><td style="border: 1px solid #ddd; padding: 8px;">Отчество родителя</td><td style="border: 1px solid #ddd; padding: 8px;">' . esc_html($parentName3) . '</td></tr>';
 	echo '<tr><td style="border: 1px solid #ddd; padding: 8px;">Почта</td><td style="border: 1px solid #ddd; padding: 8px;">' . esc_html($parentEmail) . '</td></tr>';
 	echo '<tr><td style="border: 1px solid #ddd; padding: 8px;">Телефон</td><td style="border: 1px solid #ddd; padding: 8px;">' . esc_html($resultPhone) . '</td></tr>';
+	echo '<tr><td style="border: 1px solid #ddd; padding: 8px;">Способ связи</td><td style="border: 1px solid #ddd; padding: 8px;">' . esc_html($type_communication) . '</td></tr>';
+
+	if ($type_communication === 'Telegram') {
+		echo '<tr><td style="border: 1px solid #ddd; padding: 8px;">Username в Telegram</td><td style="border: 1px solid #ddd; padding: 8px;">' . esc_html($TVOITELEGRAM) . '</td></tr>';
+	}
 
 	echo '<tr><td style="border: 1px solid #ddd; padding: 8px;">Заявка</td><td style="border: 1px solid #ddd; padding: 8px;">' . esc_html($titleForm) . '</td></tr>';
 	echo '<tr><td style="border: 1px solid #ddd; padding: 8px;">Смена</td><td style="border: 1px solid #ddd; padding: 8px;">' . esc_html($titleProduct) . ' ' . esc_html($city) . '</td></tr>';
@@ -95,11 +117,6 @@ function handle_form_submission($request)
 	if (is_wp_error($post_id)) {
 		return new WP_Error('form_error', 'Не удалось сохранить данные', ['status' => 500]);
 	}
-
-	// Здесь можно добавить дополнительную логику, например, отправку email
-	// $action = 'dev';
-
-	// if($action === 'dev') {
 
 	if ($titleProduct === 'Tест-драйв лагеря') {
 		$decodedData = [
@@ -136,12 +153,16 @@ function handle_form_submission($request)
 			'Отчество родителя' => $parentName3,
 			'Email' => $parentEmail,
 			'Телефон' => $resultPhone,
+			'Способ связи' => $type_communication,
 
 			'Заявка' => $titleForm,
 			'Смена' => $titleProduct . ' ' . $city,
 			'Ссылка' => $referer,
 			'Дата старта' => $dataStart,
 		];
+		if (!empty($telegramUsername)) {
+			$decodedData['Username в Telegram'] = $telegramUsername;
+		}
 	}
 
 	// Счётчик отправленных заявок
@@ -150,11 +171,9 @@ function handle_form_submission($request)
 		$user_email = $current_user->user_email;
 		increment_submission_count($user_email);
 	}
-	
+
 	// ДЛЯ ТЕЛЕГРАМ
 	send_to_telegram($decodedData, 'deposited');
-
-	// } else {
 
 	$queryURL = "https://b24-4949mg.bitrix24.ru/rest/6/ptovp7zrew2dco7j/crm.lead.add.json";
 
@@ -173,6 +192,8 @@ function handle_form_submission($request)
 				"BIRTHDATE" 			=> $birthdate,				// ДР ребёнка
 				"UF_CRM_1673957028"	=> $parentEmail,					// Email 
 				"UF_CRM_1673957059" 	=> $resultPhone,					// Phone
+				"UF_CRM_PREDPOCHTITEL" 	=> $type_communication,					// Phone
+				"UF_CRM_TVOITELEGRAM" 	=> $TVOITELEGRAM,					// Phone
 
 				"UF_CRM_1673959882" 	=> $referer,				// Ссылка на страницу откуда пришла заявка
 				"UF_CRM_1673959898" 	=> $titleProduct . ' ' . $city,			// Название карточки товара
@@ -199,8 +220,6 @@ function handle_form_submission($request)
 	curl_close($curl);
 	$result = json_decode($result, 1);
 
-	// }
-
 	// ДЛЯ БИТРИКСА
 	// если произошла какая-то ошибка - выведем её
 	if (array_key_exists('error', $result)) {
@@ -210,14 +229,14 @@ function handle_form_submission($request)
 		]);
 	} else {
 		$data['response'] = rest_ensure_response([
-			'message' => 'Спасибо! Ваша заявка отправлена',
+			'message' => 'Спасибо за заявку! Мы свяжемся с вами выбранным способом.',
 			'success' => true,
 		]);
 	}
 
 	// ДЛЯ ТЕЛЕГРАМ
 	// $data['response'] = rest_ensure_response([
-	// 	'message' => 'Спасибо! Ваша заявка отправлена',
+	// 	'message' => 'Спасибо за заявку! Мы свяжемся с вами выбранным способом.',
 	// 	'success' => true, 
 	// ]);
 

@@ -133,6 +133,36 @@
 								<input required type={'text'} name={'parentName3'} aria-label={'Отчество родителя'} placeholder={'Отчество родителя'} />
 								<input required type={'email'} name={'parentEmail'} aria-label={'Email'} placeholder={'Email'} />
 								<input required type={'tel'} name={'parentPhone'} aria-label={'+7 (999) 999-99-99'} placeholder={'+7 (999) 999-99-99'} />
+								<div className="group-btn">
+									<span className={'title'}>Как вам удобнее, чтобы мы с вами связались?</span>
+									<div className={'city-checkbox'}>
+										<label className={'checkbox'}>
+											<input type={'radio'} name={'type_communication'} value="Телефон" aria-label={'Телефон'} defaultChecked />
+											<span className={'title'}>Телефон</span>
+										</label>
+										<label className={'checkbox'}>
+											<input type={'radio'} name={'type_communication'} value="Telegram" aria-label={'Telegram'} />
+											<span className={'title'}>Telegram</span>
+										</label>
+										<label className={'checkbox'}>
+											<input type={'radio'} name={'type_communication'} value="MAX" aria-label={'MAX'} />
+											<span className={'title'}>MAX</span>
+										</label>
+										<label className={'checkbox'}>
+											<input type={'radio'} name={'type_communication'} value="Почта" aria-label={'Почта'} />
+											<span className={'title'}>Почта</span>
+										</label>
+									</div>
+									<div className={'telegram-field'}>
+										<input
+											type={'text'}
+											name={'telegramUsername'}
+											aria-label={'Username в Telegram'}
+											placeholder={'Ваш username в Telegram (@username)'}
+											pattern={'^@?[A-Za-z0-9_]{5,32}$'}
+										/>
+									</div>
+								</div>
 								<label className={'checkbox'}>
 									<input required type={'checkbox'} name={'agree'} aria-label={'Согласие'} />
 									<span className={'title'}>
@@ -201,6 +231,36 @@
 								<input required type={'text'} name={'parentName3'} aria-label={'Отчество родителя'} placeholder={'Отчество родителя'} />
 								<input required type={'email'} name={'parentEmail'} aria-label={'Email'} placeholder={'Email'} />
 								<input required type={'tel'} name={'parentPhone'} aria-label={'+7 (999) 999-99-99'} placeholder={'+7 (999) 999-99-99'} />
+								<div className="group-btn">
+									<span className={'title'}>Как вам удобнее, чтобы мы с вами связались?</span>
+									<div className={'city-checkbox'}>
+										<label className={'checkbox'}>
+											<input type={'radio'} name={'type_communication'} value="Телефон" aria-label={'Телефон'} checked />
+											<span className={'title'}>Телефон</span>
+										</label>
+										<label className={'checkbox'}>
+											<input type={'radio'} name={'type_communication'} value="Telegram" aria-label={'Telegram'} />
+											<span className={'title'}>Telegram</span>
+										</label>
+										<label className={'checkbox'}>
+											<input type={'radio'} name={'type_communication'} value="MAX" aria-label={'MAX'} />
+											<span className={'title'}>MAX</span>
+										</label>
+										<label className={'checkbox'}>
+											<input type={'radio'} name={'type_communication'} value="Почта" aria-label={'Почта'} />
+											<span className={'title'}>Почта</span>
+										</label>
+									</div>
+									<div className={'telegram-field'}>
+										<input
+											type={'text'}
+											name={'telegramUsername'}
+											aria-label={'Username в Telegram'}
+											placeholder={'Ваш username в Telegram (@username)'}
+											pattern={'^@?[A-Za-z0-9_]{5,32}$'}
+										/>
+									</div>
+								</div>
 								<label className={'checkbox'}>
 									<input required type={'checkbox'} name={'agree'} aria-label={'Согласие'} />
 									<span className={'title'}>
