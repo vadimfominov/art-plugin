@@ -159,7 +159,6 @@
 											name={'telegramUsername'}
 											aria-label={'Username в Telegram'}
 											placeholder={'Ваш username в Telegram (@username)'}
-											pattern={'^@?[A-Za-z0-9_]{5,32}$'}
 										/>
 									</div>
 								</div>
@@ -257,7 +256,6 @@
 											name={'telegramUsername'}
 											aria-label={'Username в Telegram'}
 											placeholder={'Ваш username в Telegram (@username)'}
-											pattern={'^@?[A-Za-z0-9_]{5,32}$'}
 										/>
 									</div>
 								</div>
