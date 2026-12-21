@@ -3,6 +3,11 @@
 	display: flex;
 	flex-direction: column;
 }
+.block-editor-block-list__layout .block-editor-block-list__block.has-warning>* {
+	position: relative;
+	z-index: 10;
+}
+
 .wp-block-fv-first-block-for-moscow .content .top-title {
 	flex: auto;
 	padding-top: 120px;
@@ -264,6 +269,10 @@
 	}
 }
 @media (min-width: 820px) {
+	.wp-block-fv-first-block-for-moscow .label-card-first-block {
+		position: absolute;
+		right: 0;
+	}
 	.wp-block-fv-first-block-for-moscow .content h1 {
 		font-size: 66px;
 		margin-bottom: 40px;

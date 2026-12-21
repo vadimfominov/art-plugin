@@ -64,6 +64,10 @@
 				type: 'boolean',
 				default: null
 			},
+			inActiveLabel2: {
+				type: 'boolean',
+				default: null
+			},
 		},
 		edit: Edit,
 		save: Save
@@ -80,7 +84,8 @@
 				mobileBackground,
 				inService,
 				btnTitle,
-				inActiveLabel
+				inActiveLabel,
+				inActiveLabel2
 			},
 			isSelected,
 			setAttributes
@@ -98,6 +103,15 @@
 						<ToggleControl
 							checked={inActiveLabel}
 							onChange={() => setAttributes({ inActiveLabel: !inActiveLabel })}
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+						/>
+					</PanelRow>
+					<PanelRow>
+						<p>Включить плашку-сообщение</p>
+						<ToggleControl
+							checked={inActiveLabel2}
+							onChange={() => setAttributes({ inActiveLabel2: !inActiveLabel2 })}
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
 						/>
@@ -156,6 +170,7 @@
 								value={bannerDescription}
 								placeholder="Укажите описание..."
 							/>}
+							{inActiveLabel && <div class="label-card-first-block">Старт продаж лета — 5 февраля</div>}
 						</div>
 						{(isSelected || description) && <RichText
 							tagName="p"
@@ -173,6 +188,7 @@
 							/>
 							<span className="span">{iconRightArr}</span>
 						</div>}
+						
 					</div>
 				</div>
 			</div>
@@ -188,7 +204,8 @@
 				tabletBackground,
 				mobileBackground,
 				btnTitle,
-				inActiveLabel
+				inActiveLabel,
+				inActiveLabel2
 			},
 			className
 		} = props;
@@ -225,6 +242,7 @@
 							<h1>{RichText.Content({ value: bannerTitle })}</h1>
 							{inActiveLabel && <div class="label-first-block-msk">в Московской области</div>}
 							{bannerDescription && <p>{RichText.Content({ value: bannerDescription })}</p>}
+							{inActiveLabel2 && <div class="label-card-first-block">Старт продаж лета — 5 февраля</div>}
 						</div>
 						{description && <p>{RichText.Content({ value: description })}</p>}
 						{btnTitle && <div className={'view-services'}>{RichText.Content({ value: btnTitle })} <span className="span">{iconRightArr}</span></div>}
