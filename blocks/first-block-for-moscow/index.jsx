@@ -170,7 +170,7 @@
 								value={bannerDescription}
 								placeholder="Укажите описание..."
 							/>}
-							{inActiveLabel && <div class="label-card-first-block">Старт продаж лета — 5 февраля</div>}
+							{inActiveLabel2 && <div class="label-card-first-block">Старт продаж лета — 5 февраля</div>}
 						</div>
 						{(isSelected || description) && <RichText
 							tagName="p"
