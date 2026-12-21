@@ -149,7 +149,7 @@
 					/>
 				</picture>
 				<div className="wrapper">
-					{inActiveLabel && <div class="label-card-first-block">АРТ Личность расширяется: этим летом мы открываем <a href="https://msk.art-lichnost.ru/#filter" >лагерь в Москве.</a></div>}
+					{inActiveLabel && <div class="label-card-first-block">Старт продаж лета — 5 февраля</div>}
 					<div className="content">
 						<RichText
 							tagName="h1"
@@ -228,7 +228,7 @@
 					/>
 				</picture>
 				<div className="wrapper">
-					{inActiveLabel && <div class="label-card-first-block">АРТ Личность расширяется: этим летом мы открываем <a href="https://msk.art-lichnost.ru/#filter" >лагерь в Москве.</a></div>}
+					{inActiveLabel && <div class="label-card-first-block">Старт продаж лета — 5 февраля</div>}
 					<div className="content">
 						<h1>{RichText.Content({ value: bannerTitle })}</h1>
 						<p>{RichText.Content({ value: bannerDescription })}</p>
