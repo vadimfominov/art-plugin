@@ -1102,6 +1102,9 @@
 	fill: #fff;
 }
 
+.wp-block-fv-filter-section-skills .item-card .ages-card.place-card {
+	width: 100%;
+}
 @media (min-width: 767px) {
 	.modal-card .wp-block-fv-included-in-price .right-with-child .item span {
 		margin-bottom: 30px;
